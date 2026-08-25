@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sign in · {{.ServiceName}}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f7fb;
+      --page-accent: #e8eefc;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.92);
+      --text: #172033;
+      --muted: #667085;
+      --field: #ffffff;
+      --field-border: #d0d7e2;
+      --field-focus: #4f6feb;
+      --primary: #3159d9;
+      --primary-hover: #2549bd;
+      --primary-text: #ffffff;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+      --shadow: 0 24px 64px rgba(31, 42, 68, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: #0b1020;
+        --page-accent: #182344;
+        --card: rgba(20, 27, 45, 0.9);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --text: #f2f4f7;
+        --muted: #98a2b3;
+        --field: #111827;
+        --field-border: #344054;
+        --field-focus: #8aa4ff;
+        --primary: #6f8cff;
+        --primary-hover: #89a0ff;
+        --primary-text: #081126;
+        --danger: #fda29b;
+        --danger-bg: rgba(180, 35, 24, 0.14);
+        --danger-border: rgba(253, 162, 155, 0.28);
+        --shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, var(--page-accent), transparent 34rem),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: min(100%, 420px);
+      padding: 38px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: var(--primary-text);
+      background: var(--primary);
+      border-radius: 13px;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+
+    .brand-mark svg { width: 21px; height: 21px; }
+
+    .service-name {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 7vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .alert {
+      margin: 0 0 20px;
+      padding: 11px 13px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    form { display: grid; gap: 18px; }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 13px;
+      color: var(--text);
+      background: var(--field);
+      border: 1px solid var(--field-border);
+      border-radius: 10px;
+      outline: none;
+      font: inherit;
+      font-weight: 400;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    input:hover { border-color: color-mix(in srgb, var(--field-border) 58%, var(--text)); }
+
+    input:focus-visible {
+      border-color: var(--field-focus);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-focus) 18%, transparent);
+    }
+
+    button {
+      min-height: 48px;
+      margin-top: 4px;
+      padding: 11px 18px;
+      color: var(--primary-text);
+      background: var(--primary);
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 24%, transparent);
+      transform: translateY(-1px);
+    }
+
+    button:active { transform: translateY(0); }
+
+    button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--field-focus) 38%, transparent);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      .card { padding: 28px 22px; border-radius: 18px; }
+      .brand { margin-bottom: 27px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+      <p class="service-name">{{.ServiceName}}</p>
+    </header>
+
+    <h1>Welcome back</h1>
+    <p class="intro">Sign in to continue to {{.ServiceName}}.</p>
+
+    {{if .Error}}<p class="alert" role="alert">{{.Error}}</p>{{end}}
+
+    <form method="post" action="/_auth/login">
+      <input type="hidden" name="return_to" value="{{.ReturnTo}}">
+      <label>
+        Username
+        <input name="username" autocomplete="username" required autofocus>
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

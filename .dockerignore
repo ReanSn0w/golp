@@ -1,0 +1,6 @@
+.git
+.env
+auth-proxy.env
+login-page
+README.md
+*_test.go

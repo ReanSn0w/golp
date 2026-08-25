@@ -1,0 +1,4 @@
+.env
+auth-proxy.env
+/login-page
+coverage.out

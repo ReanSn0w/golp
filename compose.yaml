@@ -1,0 +1,11 @@
+services:
+  auth-proxy:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: auth-proxy.env
+        format: raw
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./templates/login.html:/etc/login-page/login.html:ro
