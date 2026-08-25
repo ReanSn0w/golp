@@ -2,10 +2,33 @@ services:
   auth-proxy:
     build: .
     restart: unless-stopped
-    env_file:
-      - path: auth-proxy.env
-        format: raw
+    environment:
+      UPSTREAM_URL: https://2ip.ru
+      SERVICE_NAME: OpenRouter Access
+
+      # Set the username and password for authentication.
+      # You can change these values as needed.
+      AUTH_USERNAME: admin
+
+      # Generate a password hash using the following command:
+      # go run cmd/login-page/main.go hash-password <your_password>
+      # double dollar signs are required to escape the hash in docker-compose.yaml
+      #
+      # example password is: password123
+      AUTH_PASSWORD_HASH: $$2a$$12$$yM.OM28CHbmDHTJk4k7WrOT6q1/.5Y4.8JRkoIenQ6pgs6DWDq6wC
+
+      # Generate a random secret using the following command:
+      # openssl rand -base64 32
+      JWT_SECRET: 0MEOmv1nw9Ti78jSlu0V8LHPdTf4gydKEyjUPKfZsoM=
+
+      # Set the JWT token time-to-live (TTL) duration. The default is 24 hours.
+      JWT_TTL: 24h
+
+      # Use true when the browser reaches this proxy through HTTPS.
+      COOKIE_SECURE: false
+
+      # Set the path to the custom login page template.
+      # If not set, the default template will be used.
+      # LOGIN_TEMPLATE_PATH: /etc/login-page/login.html
     ports:
       - "8080:8080"
-    volumes:
-      - ./templates/login.html:/etc/login-page/login.html:ro
